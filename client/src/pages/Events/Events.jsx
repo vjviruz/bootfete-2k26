@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { X, Users, Calendar, MapPin } from 'lucide-react';
 
-const REGISTER_URL = 'http://localhost:5000/register/bootfete-2k26-tB473StC';
 
 const defaultEvents = [
     {
@@ -442,9 +441,9 @@ const Events = () => {
                         <div className="event-modal__footer">
                             <button
                                 className="btn btn-quantum btn-lg"
-                                onClick={() => window.location.href = REGISTER_URL}
+                                onClick={closeModal}
                             >
-                                Register Now
+                                Close
                             </button>
                         </div>
                     </div>

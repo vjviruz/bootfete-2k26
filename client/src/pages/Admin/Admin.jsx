@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { X, Upload, Edit2, Save, LogOut, Lock, Image } from 'lucide-react';
+import { useAuth } from '../../auth/AuthContext';
 
-const ADMIN_PASSWORD = 'bootfete2k26';
 const API_URL = 'http://localhost:3001/api';
 
 // Default events for when API is not available
@@ -17,7 +17,8 @@ const defaultEvents = [
 ];
 
 const Admin = () => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const { isAdmin, login, logout } = useAuth();
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [events, setEvents] = useState([]);
@@ -26,20 +27,12 @@ const Admin = () => {
     const [saveStatus, setSaveStatus] = useState('');
     const fileInputRef = useRef(null);
 
-    // Check if already authenticated
-    useEffect(() => {
-        const auth = sessionStorage.getItem('bootfete_admin');
-        if (auth === 'true') {
-            setIsAuthenticated(true);
-        }
-    }, []);
-
     // Fetch events when authenticated
     useEffect(() => {
-        if (isAuthenticated) {
+        if (isAdmin) {
             fetchEvents();
         }
-    }, [isAuthenticated]);
+    }, [isAdmin]);
 
     const fetchEvents = async () => {
         setLoading(true);
@@ -61,18 +54,18 @@ const Admin = () => {
 
     const handleLogin = (e) => {
         e.preventDefault();
-        if (password === ADMIN_PASSWORD) {
-            setIsAuthenticated(true);
-            sessionStorage.setItem('bootfete_admin', 'true');
+        const result = login(email, password);
+        if (result.success) {
             setError('');
+            setEmail('');
+            setPassword('');
         } else {
-            setError('Invalid password');
+            setError(result.error);
         }
     };
 
     const handleLogout = () => {
-        setIsAuthenticated(false);
-        sessionStorage.removeItem('bootfete_admin');
+        logout();
     };
 
     const handleEditClick = (event) => {
@@ -164,7 +157,7 @@ const Admin = () => {
     };
 
     // Login Form
-    if (!isAuthenticated) {
+    if (!isAdmin) {
         return (
             <div className="admin-page">
                 <div className="admin-login">
@@ -175,6 +168,17 @@ const Admin = () => {
 
                     <form onSubmit={handleLogin}>
                         <div className="form-group">
+                            <label className="form-label">Email</label>
+                            <input
+                                type="email"
+                                className="form-input"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Enter admin email"
+                                autoFocus
+                            />
+                        </div>
+                        <div className="form-group">
                             <label className="form-label">Password</label>
                             <input
                                 type="password"
@@ -182,7 +186,6 @@ const Admin = () => {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Enter admin password"
-                                autoFocus
                             />
                             {error && <p className="form-error">{error}</p>}
                         </div>
@@ -285,11 +288,69 @@ const Admin = () => {
                             </div>
 
                             <div className="form-group">
-                                <label className="form-label">Description</label>
+                                <label className="form-label">Short Description</label>
                                 <textarea
                                     className="form-input form-textarea"
                                     value={editingEvent.description}
                                     onChange={(e) => handleEditChange('description', e.target.value)}
+                                    rows={2}
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label className="form-label">Full Description</label>
+                                <textarea
+                                    className="form-input form-textarea"
+                                    value={editingEvent.fullDescription || ''}
+                                    onChange={(e) => handleEditChange('fullDescription', e.target.value)}
+                                    rows={4}
+                                    placeholder="Enter detailed event description..."
+                                />
+                            </div>
+
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 'var(--space-4)' }}>
+                                <div className="form-group">
+                                    <label className="form-label">Team Size</label>
+                                    <input
+                                        type="text"
+                                        className="form-input"
+                                        value={editingEvent.teamSize || ''}
+                                        onChange={(e) => handleEditChange('teamSize', e.target.value)}
+                                        placeholder="e.g., 1-2"
+                                    />
+                                </div>
+
+                                <div className="form-group">
+                                    <label className="form-label">Date</label>
+                                    <input
+                                        type="text"
+                                        className="form-input"
+                                        value={editingEvent.date || ''}
+                                        onChange={(e) => handleEditChange('date', e.target.value)}
+                                        placeholder="e.g., 06-Jan-2026"
+                                    />
+                                </div>
+
+                                <div className="form-group">
+                                    <label className="form-label">Venue</label>
+                                    <input
+                                        type="text"
+                                        className="form-input"
+                                        value={editingEvent.venue || ''}
+                                        onChange={(e) => handleEditChange('venue', e.target.value)}
+                                        placeholder="e.g., Main Hall"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="form-group">
+                                <label className="form-label">Rules & Regulations (one per line)</label>
+                                <textarea
+                                    className="form-input form-textarea"
+                                    value={editingEvent.rules ? editingEvent.rules.join('\n') : ''}
+                                    onChange={(e) => handleEditChange('rules', e.target.value.split('\n').filter(r => r.trim()))}
+                                    rows={4}
+                                    placeholder="Enter each rule on a new line..."
                                 />
                             </div>
 

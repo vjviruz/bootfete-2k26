@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { useAuth } from '../../auth/AuthContext';
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const location = useLocation();
+    const { isAdmin } = useAuth();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -68,18 +70,24 @@ const Navbar = () => {
                 >
                     About
                 </Link>
-                <Link
-                    to="/admin"
-                    className={`navbar__link ${isActive('/admin') ? 'active' : ''}`}
-                >
-                    Admin
-                </Link>
+                {isAdmin && (
+                    <Link
+                        to="/admin"
+                        className={`navbar__link ${isActive('/admin') ? 'active' : ''}`}
+                    >
+                        Admin
+                    </Link>
+                )}
             </div>
 
-            {/* Right: College Logo */}
+            {/* Right: College Logo and Name */}
             <div className="navbar__logo-right">
+                <div className="navbar__college-info">
+                    <span className="navbar__college-name">BISHOP HEBER COLLEGE (AUTONOMOUS)</span>
+                    <span className="navbar__college-location">Tiruchirappalli, Tamil Nadu, India</span>
+                </div>
                 <img
-                    src="/college-logo.png"
+                    src="/assets/college-logo.png"
                     alt="Bishop Heber College"
                     className="navbar__logo-img navbar__logo-img--college"
                 />
