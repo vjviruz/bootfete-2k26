@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { X, Upload, Edit2, Save, LogOut, Lock, Image } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 
-const API_URL = 'http://localhost:3001/api';
+const API_URL = 'https://bootfete2k26.tech/api';
 
 // Default events for when API is not available
 const defaultEvents = [

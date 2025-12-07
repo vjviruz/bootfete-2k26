@@ -151,7 +151,7 @@ const Events = () => {
     useEffect(() => {
         const fetchEvents = async () => {
             try {
-                const response = await fetch('http://localhost:3001/api/events');
+                const response = await fetch('https://bootfete2k26.tech/api/events');
                 if (response.ok) {
                     const data = await response.json();
                     if (data.length > 0) {

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { gsap } from 'gsap';
 
-const REGISTER_URL = 'http://localhost:5000/register/bootfete-2k26-tB473StC';
+const REGISTER_URL = 'https://bootfete2k26.tech/register/bootfete-2k26-tB473StC';
 
 const EventSlider = ({ events }) => {
     const [currentIndex, setCurrentIndex] = useState(0);

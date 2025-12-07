@@ -1,6 +1,6 @@
 import { Calendar, MapPin, Users, Zap, Code, Award, Sparkles, Brain } from 'lucide-react';
 
-const REGISTER_URL = 'http://localhost:5000/register/bootfete-2k26-tB473StC';
+const REGISTER_URL = 'https://bootfete2k26.tech/register/bootfete-2k26-tB473StC';
 
 const About = () => {
     const features = [

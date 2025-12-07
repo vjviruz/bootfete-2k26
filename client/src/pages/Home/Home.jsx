@@ -5,7 +5,7 @@ import { ChevronDown, Calendar, MapPin, Phone, User, ArrowRight, CheckCircle } f
 
 gsap.registerPlugin(ScrollTrigger);
 
-const REGISTER_URL = 'http://localhost:5000/register/bootfete-2k26-tB473StC';
+const REGISTER_URL = 'https://bootfete2k26.tech/register/bootfete-2k26-tB473StC';
 
 const events = [
     { id: 1, themeName: 'AdXpress', originalName: 'AdZap', description: 'Create compelling advertisements that capture attention', type: 'Creative' },
